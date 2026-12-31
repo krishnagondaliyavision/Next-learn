@@ -18,7 +18,7 @@ interface CartContextValue {
 
 const CART_STORAGE_KEY = 'next_learn_cart';
 
-const CartContext = createContext<CartContextValue | undefined>(undefined);
+const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);

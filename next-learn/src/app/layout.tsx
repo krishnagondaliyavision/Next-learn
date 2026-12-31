@@ -6,7 +6,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Next-Learn Product Browser',
-  description: 'Simple Product Browser app with Next.js and beginner-friendly CSS',
+  description: 'Product Browser app with Next.js',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
