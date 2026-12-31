@@ -4,7 +4,7 @@ const BASE_URL = 'https://dummyjson.com';
 
 async function getJson<Time>(path: string, message: string): Promise<Time> {
   const response = await fetch(`${BASE_URL}${path}`, {
-    signal: AbortSignal.timeout(1000),
+    signal: AbortSignal.timeout(10000),
   });
   if (!response.ok) {
     throw new Error(message);
