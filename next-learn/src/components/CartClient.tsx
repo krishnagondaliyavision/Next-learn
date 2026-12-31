@@ -3,11 +3,7 @@
 import Link from 'next/link';
 import { useState, SubmitEvent } from 'react';
 import { useCart } from '@/context/CartContext';
-import {
-  calculateCartCount,
-  calculateCartTotal,
-  formatPrice,
-} from '@/utils/cartUtils';
+import { calculateCartCount, calculateCartTotal,formatPrice,} from '@/utils/cartUtils';
 import type { CartItem } from '@/types';
 
 export default function CartClient({ initialItems }: { initialItems: CartItem[] }) {
