@@ -5,22 +5,18 @@ import { useState, type FormEvent } from 'react';
 import { useCart } from '@/context/CartContext';
 import { formatPrice } from '@/utils/cartUtils';
 
-
-export const dynamic = 'force-dynamic';
-
 export default function CartPage() {
   const { items, removeFromCart, updateQuantity, clearCart, totalItems, totalPrice } =
     useCart();
 
-  const [showForm, setShowForm] = useState(false); 
-  const [orderDone, setOrderDone] = useState(false); 
+  const [showForm, setShowForm] = useState(false);
+  const [orderDone, setOrderDone] = useState(false);
 
   const handleBuy = (e: FormEvent) => {
     e.preventDefault();
-    clearCart(); 
+    clearCart();
     setOrderDone(true);
   };
-
 
   if (orderDone) {
     return (
@@ -61,16 +57,28 @@ export default function CartPage() {
               <p className="muted">{formatPrice(product.price)} each</p>
             </div>
             <div className="qty">
-              <button type="button" className="btn-light" onClick={() => updateQuantity(product.id, quantity - 1)}>
+              <button
+                type="button"
+                className="btn-light"
+                onClick={() => updateQuantity(product.id, quantity - 1)}
+              >
                 -
               </button>
               <span>{quantity}</span>
-              <button type="button" className="btn-light" onClick={() => updateQuantity(product.id, quantity + 1)}>
+              <button
+                type="button"
+                className="btn-light"
+                onClick={() => updateQuantity(product.id, quantity + 1)}
+              >
                 +
               </button>
             </div>
             <span className="price">{formatPrice(product.price * quantity)}</span>
-            <button type="button" className="btn-red" onClick={() => removeFromCart(product.id)}>
+            <button
+              type="button"
+              className="btn-red"
+              onClick={() => removeFromCart(product.id)}
+            >
               Remove
             </button>
           </div>
