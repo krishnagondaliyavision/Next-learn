@@ -1,5 +1,7 @@
-import { Loader } from '@/components/Loader';
-
 export default function Loading() {
-  return <Loader />;
+  return (
+    <div className="center">
+      <p className="muted">Loading...</p>
+    </div>
+  );
 }
