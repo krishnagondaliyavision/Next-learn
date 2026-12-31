@@ -6,6 +6,7 @@ import type { CartItem, Product } from '@/types';
 import { calculateCartCount, calculateCartTotal } from '@/utils/cartUtils';
 
 interface CartContextValue {
+  hydrated: boolean;
   items: CartItem[];
   addToCart: (product: Product) => void;
   removeFromCart: (productId: number) => void;
@@ -39,6 +40,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (!hydrated) return;
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+      const ids = items.map((i) => `${i.product.id}:${i.quantity}`).join(',');
+      document.cookie = `cart=${encodeURIComponent(ids)}; path=/; max-age=604800`;
     } catch {
       return;
     }
@@ -83,7 +86,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   return (
     <CartContext.Provider
-      value={{
+      value={{ hydrated,
         items,
         addToCart,
         removeFromCart,

@@ -2,25 +2,27 @@ import type { Product } from '@/types';
 
 const BASE_URL = 'https://dummyjson.com';
 
-async function getJson<Time>(path: string, message: string): Promise<Time> {
-  const response = await fetch(`${BASE_URL}${path}`, {
-    signal: AbortSignal.timeout(10000),
-  });
-  if (!response.ok) {
-    throw new Error(message);
-  }
-  return (await response.json()) as Time;
-}
-
 export async function fetchProducts(): Promise<Product[]> {
-  const data = await getJson<{ products: Product[] }>('/products?limit=0', 'Failed to load products.');
-  return data.products;
+  const response = await fetch(`${BASE_URL}/products?limit=0`, { cache: 'no-store' });
+  if (!response.ok) {
+    throw new Error('Failed to load products.');
+  }
+  const data = await response.json();
+  return data.products as Product[];
 }
 
-export function fetchProductById(id: string): Promise<Product> {
-  return getJson<Product>(`/products/${id}`, 'Product not found.');
+export async function fetchProductById(id: string): Promise<Product> {
+  const response = await fetch(`${BASE_URL}/products/${id}`, { cache: 'no-store' });
+  if (!response.ok) {
+    throw new Error('Product not found.');
+  }
+  return (await response.json()) as Product;
 }
 
-export function fetchCategories(): Promise<string[]> {
-  return getJson<string[]>('/products/category-list', 'Failed to load categories.');
+export async function fetchCategories(): Promise<string[]> {
+  const response = await fetch(`${BASE_URL}/products/category-list`, { cache: 'no-store' });
+  if (!response.ok) {
+    throw new Error('Failed to load categories.');
+  }
+  return (await response.json()) as string[];
 }
