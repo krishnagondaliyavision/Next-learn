@@ -4,7 +4,7 @@ import { fetchProductById } from '@/lib/api';
 import type { CartItem } from '@/types';
 
 export default async function CartPage() {
-  const saved = (await cookies()).get('cart')?.value ?? ''; // "1:2,5:1"
+  const saved = (await cookies()).get('cart')?.value ?? ''; 
 
   const results = await Promise.all(
     saved.split(',').filter(Boolean).map(async (entry) => {
@@ -12,7 +12,7 @@ export default async function CartPage() {
       try {
         return { product: await fetchProductById(id), quantity: Number(quantity) };
       } catch {
-        return null; // skip a product that fails to load
+        return null; 
       }
     })
   );
