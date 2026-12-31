@@ -12,7 +12,10 @@ type SortOrder = 'default' | 'price-asc' | 'price-desc';
 
 const ITEMS_PER_PAGE = 8;
 
-export default function HomeBrowser({ products, categories }: {
+export default function HomeBrowser({
+  products,
+  categories,
+}: {
   products: Product[];
   categories: string[];
 }) {
@@ -64,24 +67,22 @@ export default function HomeBrowser({ products, categories }: {
 
   return (
     <section>
-      <div className="page-header">
-        <h1>Explore Products</h1>
-        <p className="subtitle">
+      <div>
+        <h1>Products</h1>
+        <p className="muted">
           Showing {paginatedProducts.length} of {filteredProducts.length} products
         </p>
       </div>
 
-      <div className="controls-bar">
+      <div className="controls">
         <input
           type="text"
-          className="input search-input"
-          placeholder="Search products by title..."
+          placeholder="Search products..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
 
         <select
-          className="select"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
           aria-label="Filter by category"
@@ -95,32 +96,31 @@ export default function HomeBrowser({ products, categories }: {
         </select>
 
         <select
-          className="select"
           value={sortOrder}
           onChange={(e) => setSortOrder(e.target.value as SortOrder)}
           aria-label="Sort by price"
         >
-          <option value="default">Sort: Default</option>
+          <option value="default">Default Sort</option>
           <option value="price-asc">Price: Low to High</option>
           <option value="price-desc">Price: High to Low</option>
         </select>
 
-        <button type="button" className="btn btn-outline" onClick={clearFilters}>
+        <button type="button" className="btn-light" onClick={clearFilters}>
           Clear
         </button>
       </div>
 
       {filteredProducts.length === 0 ? (
-        <div className="status-box">
+        <div className="center">
           <h3>No products found</h3>
-          <p>Try a different search word or reset your filters.</p>
-          <button type="button" className="btn btn-primary" onClick={clearFilters}>
+          <p className="muted">Try a different search word or reset your filters.</p>
+          <button type="button" onClick={clearFilters}>
             Reset Filters
           </button>
         </div>
       ) : (
         <>
-          <div className="product-grid">
+          <div className="grid">
             {paginatedProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
