@@ -5,6 +5,9 @@ import { useState, type FormEvent } from 'react';
 import { useCart } from '@/context/CartContext';
 import { formatPrice } from '@/utils/cartUtils';
 
+
+export const dynamic = 'force-dynamic';
+
 export default function CartPage() {
   const { items, removeFromCart, updateQuantity, clearCart, totalItems, totalPrice } =
     useCart();
