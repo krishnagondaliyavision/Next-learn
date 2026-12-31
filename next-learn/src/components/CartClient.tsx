@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, type FormEvent } from 'react';
+import { useState, SubmitEvent } from 'react';
 import { useCart } from '@/context/CartContext';
 import {
   calculateCartCount,
@@ -18,7 +18,7 @@ export default function CartClient({ initialItems }: { initialItems: CartItem[] 
   const [showForm, setShowForm] = useState(false);
   const [orderDone, setOrderDone] = useState(false);
 
-  const handleBuy = (e: FormEvent) => {
+  const handleBuy = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     clearCart();
     setOrderDone(true);
