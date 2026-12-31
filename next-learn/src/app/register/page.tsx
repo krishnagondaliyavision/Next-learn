@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import type { FormEvent } from 'react';
+import type { SubmitEvent } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 
@@ -14,7 +14,7 @@ export default function RegisterPage() {
   const [msg, setMsg] = useState('');
   const [isOk, setIsOk] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const res = isLogin ? login(email, password) : register(name, email, password);
     setMsg(res.message);
