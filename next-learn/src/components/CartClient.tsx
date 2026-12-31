@@ -3,13 +3,16 @@
 import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import { useCart } from '@/context/CartContext';
-import { calculateCartCount, calculateCartTotal } from '@/utils/cartUtils';
+import {
+  calculateCartCount,
+  calculateCartTotal,
+  formatPrice,
+} from '@/utils/cartUtils';
 import type { CartItem } from '@/types';
-import { formatPrice } from '@/utils/cartUtils';
 
 export default function CartClient({ initialItems }: { initialItems: CartItem[] }) {
   const { items: savedItems, removeFromCart, updateQuantity, clearCart, hydrated } = useCart();
-  const items = hydrated ? savedItems : initialItems; // server data first
+  const items = hydrated ? savedItems : initialItems;
   const totalItems = calculateCartCount(items);
   const totalPrice = calculateCartTotal(items);
   const [showForm, setShowForm] = useState(false);
@@ -23,20 +26,26 @@ export default function CartClient({ initialItems }: { initialItems: CartItem[] 
 
   if (orderDone) {
     return (
-      <div className="status-box">
-        <h2>Order placed successfully!</h2>
-        <Link href="/">Continue Shopping</Link>
-      </div>
+      <section className="card center">
+        <p className="msg msg-ok">Order placed successfully!</p>
+        <div style={{ marginTop: 14 }}>
+          <Link href="/">
+            <button type="button">Continue Shopping</button>
+          </Link>
+        </div>
+      </section>
     );
   }
 
   if (items.length === 0) {
     return (
-      <section className="status-box">
+      <section className="card center">
         <h2>Your cart is empty</h2>
-        <p>Browse products and add items you like.</p>
-        <Link href="/" className="btn btn-primary">
-          Shop Now
+        <p className="muted" style={{ margin: '8px 0 14px' }}>
+          Browse products and add items you like.
+        </p>
+        <Link href="/">
+          <button type="button">Shop Now</button>
         </Link>
       </section>
     );
@@ -44,89 +53,86 @@ export default function CartClient({ initialItems }: { initialItems: CartItem[] 
 
   return (
     <section>
-      <div className="page-header row-between">
-        <div>
-          <h1>Shopping Cart</h1>
-          <p className="subtitle">{totalItems} item(s) in your cart</p>
-        </div>
-        <button type="button" className="btn btn-outline" onClick={clearCart}>
+      <div className="cart-header">
+        <h1>Cart ({totalItems})</h1>
+        <button type="button" className="btn-light" onClick={clearCart}>
           Clear Cart
         </button>
       </div>
 
-      <div className="cart-layout">
-        <div className="cart-list">
-          {items.map(({ product, quantity }) => (
-            <div key={product.id} className="cart-item">
-              <img
-                src={product.thumbnail}
-                alt={product.title}
-                className="cart-item-image"
-              />
-              <div className="cart-item-info">
-                <Link href={`/products/${product.id}`} className="cart-item-title">
-                  {product.title}
-                </Link>
-                <p className="cart-item-price">{formatPrice(product.price)} each</p>
-              </div>
-              <div className="qty-controls">
-                <button
-                  type="button"
-                  className="qty-btn"
-                  onClick={() => updateQuantity(product.id, quantity - 1)}
-                  aria-label="Decrease quantity"
-                >
-                  -
-                </button>
-                <span className="qty-value">{quantity}</span>
-                <button
-                  type="button"
-                  className="qty-btn"
-                  onClick={() => updateQuantity(product.id, quantity + 1)}
-                  aria-label="Increase quantity"
-                >
-                  +
-                </button>
-              </div>
-              <div className="cart-item-subtotal">
-                {formatPrice(product.price * quantity)}
-              </div>
+      <div className="list">
+        {items.map(({ product, quantity }) => (
+          <div key={product.id} className="card item">
+            <img src={product.thumbnail} alt={product.title} />
+
+            <div className="item-info">
+              <Link href={`/products/${product.id}`}>
+                <strong>{product.title}</strong>
+              </Link>
+              <p className="muted">{formatPrice(product.price)} each</p>
+            </div>
+
+            <div className="qty">
               <button
                 type="button"
-                className="btn btn-danger btn-sm"
-                onClick={() => removeFromCart(product.id)}
+                onClick={() => updateQuantity(product.id, quantity - 1)}
+                aria-label="Decrease quantity"
               >
-                Remove
+                -
+              </button>
+              <span>{quantity}</span>
+              <button
+                type="button"
+                onClick={() => updateQuantity(product.id, quantity + 1)}
+                aria-label="Increase quantity"
+              >
+                +
               </button>
             </div>
-          ))}
+
+            <p className="price">{formatPrice(product.price * quantity)}</p>
+
+            <button
+              type="button"
+              className="btn-red"
+              onClick={() => removeFromCart(product.id)}
+            >
+              Remove
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <div className="checkout-card">
+        <div className="card-row">
+          <strong>Total Price</strong>
+          <strong className="price">{formatPrice(totalPrice)}</strong>
         </div>
 
-        <aside className="cart-summary">
-          <h2>Order Summary</h2>
-          <div className="summary-row">
-            <span>Total Items</span>
-            <span>{totalItems}</span>
-          </div>
-          <div className="summary-row total-row">
-            <span>Total Price</span>
-            <span>{formatPrice(totalPrice)}</span>
-          </div>
-          {showForm ? (
-            <form onSubmit={handleBuy} style={{ display: 'grid', gap: 10 }}>
-              <input className="input" placeholder="Full name" required />
-              <input className="input" placeholder="Address" required />
-              <button type="submit" className="btn btn-primary">Confirm Order</button>
-              <button type="button" className="btn btn-outline" onClick={() => setShowForm(false)}>
-                Cancel
-              </button>
-            </form>
-          ) : (
-            <button type="button" className="btn btn-primary full-width" onClick={() => setShowForm(true)}>
-              Buy Now
+        {showForm ? (
+          <form className="form" style={{ maxWidth: '100%', margin: 0 }} onSubmit={handleBuy}>
+            <input placeholder="Full name" required />
+            <input placeholder="Address" required />
+            <button type="submit" className="btn-full">
+              Confirm Order
             </button>
-          )}
-        </aside>
+            <button
+              type="button"
+              className="btn-light btn-full"
+              onClick={() => setShowForm(false)}
+            >
+              Cancel
+            </button>
+          </form>
+        ) : (
+          <button
+            type="button"
+            className="btn-full"
+            onClick={() => setShowForm(true)}
+          >
+            Buy Now
+          </button>
+        )}
       </div>
     </section>
   );

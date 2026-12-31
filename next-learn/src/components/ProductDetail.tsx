@@ -8,7 +8,9 @@ import { useHistory } from '@/context/HistoryContext';
 import { formatPrice } from '@/utils/cartUtils';
 
 export default function ProductDetail({ product }: { product: Product }) {
-  const [selectedImage, setSelectedImage] = useState(product.images?.[0] || product.thumbnail);
+  const [selectedImage, setSelectedImage] = useState(
+    product.images?.[0] || product.thumbnail
+  );
   const [added, setAdded] = useState(false);
 
   const { addToCart } = useCart();
@@ -26,55 +28,61 @@ export default function ProductDetail({ product }: { product: Product }) {
 
   return (
     <section>
-      <Link href="/" className="back-link">
+      <Link href="/" className="muted" style={{ display: 'inline-block', marginBottom: 14 }}>
         ← Back to Products
       </Link>
 
-      <div className="detail-card">
-        <div className="detail-gallery">
+      <div className="card detail">
+        <div>
           <img
             src={selectedImage || product.thumbnail}
             alt={product.title}
-            className="detail-main-image"
           />
           {product.images.length > 1 && (
-            <div className="thumbnail-row">
+            <div className="thumb-row">
               {product.images.map((image) => (
-                <button
+                <img
                   key={image}
-                  type="button"
-                  className={`thumb-btn ${selectedImage === image ? 'active' : ''}`}
+                  src={image}
+                  alt={product.title}
                   onClick={() => setSelectedImage(image)}
-                >
-                  <img src={image} alt={product.title} className="thumb-img" />
-                </button>
+                  style={{
+                    borderColor: selectedImage === image ? '#2563eb' : '#d1d5db',
+                  }}
+                />
               ))}
             </div>
           )}
         </div>
 
-        <div className="detail-info">
-          <span className="product-category">{product.category}</span>
-          <h1 className="detail-title">{product.title}</h1>
-          {product.brand && <p className="detail-brand">Brand: {product.brand}</p>}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <span className="chip" style={{ alignSelf: 'flex-start' }}>
+            {product.category}
+          </span>
+          <h1>{product.title}</h1>
+          {product.brand && <p className="muted">Brand: {product.brand}</p>}
 
-          <div className="detail-price-row">
-            <span className="detail-price">{formatPrice(product.price)}</span>
-            <span className="detail-discount">-{product.discountPercentage}% off</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span className="price" style={{ fontSize: 22 }}>
+              {formatPrice(product.price)}
+            </span>
+            <span className="rating">-{product.discountPercentage}% off</span>
           </div>
 
-          <p className="detail-rating">
+          <p className="rating">
             ★ {product.rating.toFixed(1)} / 5 · Stock: {product.stock}
           </p>
 
-          <p className="detail-description">{product.description}</p>
+          <p style={{ lineHeight: 1.5 }}>{product.description}</p>
 
-          <div className="detail-actions">
-            <button type="button" className="btn btn-primary" onClick={handleAddToCart}>
-              {added ? 'Added to Cart ' : 'Add to Cart'}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 8 }}>
+            <button type="button" onClick={handleAddToCart}>
+              {added ? 'Added to Cart ✓' : 'Add to Cart'}
             </button>
-            <Link href="/cart" className="btn btn-outline">
-              Go to Cart
+            <Link href="/cart">
+              <button type="button" className="btn-light">
+                Go to Cart
+              </button>
             </Link>
           </div>
         </div>
