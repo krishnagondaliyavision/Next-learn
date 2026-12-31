@@ -90,6 +90,10 @@ button {
   font-size: 14px;
 }
 
+button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
 button:disabled {
   opacity: 0.4;
   cursor: default;
@@ -119,6 +123,11 @@ button.btn-red {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  transition: box-shadow 0.15s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 14px #0002;
 }
 
 .card img {
@@ -127,6 +136,7 @@ button.btn-red {
   object-fit: contain;
   background: #f9fafb;
   padding: 8px;
+  border-radius: 8px;
 }
 
 .card-row {
@@ -196,7 +206,8 @@ button.btn-red {
 .detail img {
   width: 100%;
   max-height: 360px;
-  object-fit: cover;
+  object-fit: contain;
+  background: #f9fafb;
   border-radius: 10px;
 }
 
@@ -232,7 +243,8 @@ button.btn-red {
 .item img {
   width: 64px;
   height: 64px;
-  object-fit: cover;
+  object-fit: contain;
+  background: #f9fafb;
   border-radius: 8px;
 }
 
